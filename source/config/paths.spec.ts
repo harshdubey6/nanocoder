@@ -54,6 +54,8 @@ function testPathGetter(
 		if (value === undefined) delete process.env[key];
 		else process.env[key] = value;
 	}
+	// os.homedir() reads USERPROFILE instead of HOME on Windows.
+	if (env.HOME !== undefined) process.env.USERPROFILE = env.HOME;
 	t.is(getter(), expected);
 }
 
